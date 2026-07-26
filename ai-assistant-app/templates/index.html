@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="page">
+    <header class="hero">
+      <div class="logo-container">
+        <div class="logo-icon">H</div>
+        <h1>Harios</h1>
+      </div>
+      <p class="sub">Intelligent AI assistant for answers, summaries, and creative content</p>
+    </header>
+
+    <main class="console">
+      <div class="tabbar" role="tablist" aria-label="Assistant functions">
+        <button class="tab active" data-fn="answer" role="tab" aria-selected="true">
+          <span class="tab-name">01_answer.py</span>
+          <span class="tab-label">Answer Questions</span>
+        </button>
+        <button class="tab" data-fn="summarize" role="tab" aria-selected="false">
+          <span class="tab-name">02_summarize.py</span>
+          <span class="tab-label">Summarize Text</span>
+        </button>
+        <button class="tab" data-fn="creative" role="tab" aria-selected="false">
+          <span class="tab-name">03_creative.py</span>
+          <span class="tab-label">Generate Creative Content</span>
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="panel-title" id="panelTitle">Answer Questions</span>
+        </div>
+
+        <div class="examples" id="examples"></div>
+
+        <textarea id="userInput" rows="4" placeholder="Ask a factual question..."></textarea>
+
+        <div class="controls">
+          <button id="runBtn" class="run-btn">Run prompt</button>
+          <span id="status" class="status"></span>
+        </div>
+
+        <div id="outputWrap" class="output-wrap hidden">
+          <div class="output-head">
+            <span class="output-label">output</span>
+            <span id="elapsed" class="elapsed"></span>
+          </div>
+          <div id="output" class="output"></div>
+          <div class="feedback-row">
+            <span>Was this response helpful?</span>
+            <button class="fb-btn" data-val="yes">Yes</button>
+            <button class="fb-btn" data-val="no">No</button>
+            <span id="fbThanks" class="fb-thanks"></span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span>Harios AI Assistant</span>
+    </footer>
+  </div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
